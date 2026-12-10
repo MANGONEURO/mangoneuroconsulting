@@ -76,8 +76,8 @@
     "order": 9,
     "doors": ["institutions"],
     "title": "Faculty session",
-    "meta": "Campus or video · discussed after consult",
-    "summary": "One named session on a campus or by video. Service packages are discussed after the initial consult.",
+    "meta": "Campus or video",
+    "summary": "One named session on a campus or by video.",
     "placeholder": false
   },
   {
@@ -85,8 +85,8 @@
     "order": 10,
     "doors": ["institutions"],
     "title": "Half-day working session",
-    "meta": "Discussed after consult",
-    "summary": "Room, the Dial, and mentoring language across a half day. Service packages are discussed after the initial consult.",
+    "meta": "Half day",
+    "summary": "Room, the Dial, and mentoring language across a half day.",
     "placeholder": false
   },
   {
@@ -94,8 +94,8 @@
     "order": 11,
     "doors": ["institutions"],
     "title": "Full-day working session",
-    "meta": "Discussed after consult",
-    "summary": "A full day paced so people can stay in range. Service packages are discussed after the initial consult.",
+    "meta": "Full day",
+    "summary": "A full day paced so people can stay in range.",
     "placeholder": false
   },
   {
@@ -103,8 +103,8 @@
     "order": 12,
     "doors": ["institutions"],
     "title": "Written module",
-    "meta": "Discussed after consult",
-    "summary": "Curriculum a team can run without a live date. Service packages are discussed after the initial consult.",
+    "meta": "Curriculum",
+    "summary": "Curriculum a team can run without a live date.",
     "placeholder": false
   }
 ]

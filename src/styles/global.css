@@ -561,6 +561,15 @@ html[data-calm="true"] .calm {
   align-items: start;
 }
 
+.solo {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 8vw, 6rem);
+}
+
+.solo .photo {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
 .offer-list,
 .card-list,
 .scale,

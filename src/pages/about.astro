@@ -19,7 +19,7 @@ const practice = await loadPractice();
     <Photo
       src={desk}
       alt="Amy H. Thân at a desk, wearing headphones and glasses, with one hand resting at her chin."
-      caption="Marina del Rey. Headphones on. The work is quiet on purpose."
+      caption="Headphones on. The work is quiet on purpose."
       position="center 28%"
       eager
       ratio="4 / 5"
@@ -32,24 +32,15 @@ const practice = await loadPractice();
       </p>
     </div>
   </div>
-  <section class="section wrap">
-    <div class="split reverse">
-      <div class="prose">
-        <p class="kicker">The lab years</p>
-        <h2>Ahmanson-Lovelace Brain Mapping Center</h2>
-        <p>
-          Graduate work sat inside SCAN Lab and the Brain Mapping Center at UCLA. The imaging stays in the scientific record. It is not a service this practice sells.
-        </p>
-        <p><a href="/cv">Read the CV</a></p>
-      </div>
-      <Photo
-        src={brain}
-        alt="Amy H. Thân smiling with another person in front of the Ahmanson-Lovelace Brain Mapping Center."
-        caption="Outside the Ahmanson-Lovelace Brain Mapping Center, UCLA."
-        position="center 70%"
-        eager
-        ratio="5 / 4"
-      />
-    </div>
-  </section>
+  <div class="solo wrap">
+    <Photo
+      src={brain}
+      alt="Amy H. Thân smiling with another person in front of the Ahmanson-Lovelace Brain Mapping Center."
+      caption="Outside the Ahmanson-Lovelace Brain Mapping Center, UCLA."
+      position="center 68%"
+      eager
+      ratio="5 / 4"
+      sizes="(min-width: 900px) 42rem, 100vw"
+    />
+  </div>
 </Base>

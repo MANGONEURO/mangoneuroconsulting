@@ -54,7 +54,7 @@ The script reads `src` and fails if practice copy uses wording the site does not
 node scripts/lint-copy.mjs --self-test
 ```
 
-Service packages are discussed after the initial consult. Do not add prices.
+Do not mention prices or packages. The copy check fails if either shows up in `src`.
 
 Inquiry forms post nowhere. Their action is `mailto:dramythan@outlook.com` until a Formspree endpoint is pasted into `src/components/InquiryForm.astro`. The file marks that spot with a TODO.
 

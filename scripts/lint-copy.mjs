@@ -28,6 +28,7 @@ const BANNED = [
 
 const wordPattern = new RegExp(`\\b(${BANNED.join('|')})\\b`, 'gi');
 const ratePattern = /\$\s*\d/;
+const packagePattern = /\bpackages?\b/i;
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -69,6 +70,9 @@ async function scan() {
     for (const hit of linesOf(text, ratePattern)) {
       problems.push(`${rel}:${hit.line} dollar amount: ${hit.text}`);
     }
+    for (const hit of linesOf(text, packagePattern)) {
+      problems.push(`${rel}:${hit.line} package wording: ${hit.text}`);
+    }
   }
   return problems;
 }
@@ -92,8 +96,13 @@ function selfTest() {
       failed += 1;
     }
   }
-  if (ratePattern.test('package $500') !== true || ratePattern.test('codes 620') !== false) {
+  if (ratePattern.test('hold $500') !== true || ratePattern.test('codes 620') !== false) {
     console.error('self-test failed for dollar amounts');
+    failed += 1;
+  }
+  packagePattern.lastIndex = 0;
+  if (packagePattern.test('service packages') !== true || packagePattern.test('packaging notes') !== false) {
+    console.error('self-test failed for package wording');
     failed += 1;
   }
   if (failed) process.exit(1);

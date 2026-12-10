@@ -4,7 +4,7 @@ description: Amy H. Thân, PhD, founder and principal consultant of MANGO Neuroc
 kicker: Founder
 ---
 
-I am Amy H. Thân, PhD, founder and principal consultant of MANGO Neuroconsulting LLC in Marina del Rey, California. I am an educational specialist and a pre-clinical neuroscientist. I am not a clinician.
+I am Amy H. Thân, PhD, founder and principal consultant of MANGO Neuroconsulting LLC in Marina del Rey, California. I am an educational specialist and a pre-clinical neuroscientist.
 
 I bridge laboratory neuroscience and real-world executive-function support for faculty, professionals, and the people who mentor them.
 

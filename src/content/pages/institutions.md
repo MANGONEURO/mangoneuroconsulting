@@ -10,8 +10,6 @@ Faculty hours, company workshops, and school professional development. The aim i
 
 Named sessions start with discovery. A fit note comes before a date. Travel and recording are arranged separately, after the consult. TMS stays in the lab. Study 3 is research, not a service.
 
-Service packages are discussed after the initial consult.
-
 ## Same-day protocol
 
 1. Name the number. No autobiography.
