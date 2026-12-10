@@ -640,6 +640,11 @@ main h2 {
   line-height: 1.5;
 }
 
+.badge:first-child {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 .site-footer .badge {
   border-color: var(--cream);
   color: var(--cream);

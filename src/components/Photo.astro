@@ -20,6 +20,7 @@ const {
   eager = false,
   ratio = '4 / 5',
 } = Astro.props;
+const hasCaptionSlot = Astro.slots.has('caption');
 ---
 
 <figure class="photo">
@@ -34,5 +35,12 @@ const {
       style={`object-position: ${position};`}
     />
   </div>
-  {caption && <figcaption>{caption}</figcaption>}
+  {
+    (caption || hasCaptionSlot) && (
+      <figcaption>
+        {caption}
+        <slot name="caption" />
+      </figcaption>
+    )
+  }
 </figure>

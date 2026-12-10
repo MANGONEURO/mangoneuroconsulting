@@ -62,6 +62,10 @@ The FTC-style disclosure on `/partners` stays even after real cards replace thes
 
 These are format samples, not quotations. Replace the quote text only with words you have permission to publish.
 
+## About photo — `src/pages/about.astro`
+
+- [ ] Date on the Brain Mapping Center caption. The dashed badge reads [DATE] until Amy supplies the day. The rest of that caption is hers.
+
 ## Built Different — `src/pages/community.astro`
 
 - [ ] Final art, publisher, and publication date
