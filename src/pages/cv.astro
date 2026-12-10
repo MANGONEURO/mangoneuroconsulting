@@ -1,0 +1,49 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { loadPage } from '../lib/content';
+
+const { data, Content } = await loadPage('cv');
+const record = await getEntry('cv', 'record');
+if (!record) throw new Error('Missing CV record');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>Amy H. Thân, PhD</h1>
+    <div class="lede prose"><Content /></div>
+    <p>
+      {
+        record.data.downloadHref ? (
+          <a href={record.data.downloadHref}>{record.data.downloadLabel}</a>
+        ) : (
+          <span>
+            {record.data.downloadLabel} <Placeholder /> — file not posted yet.
+          </span>
+        )
+      }
+    </p>
+  </header>
+  {
+    record.data.sections.map((section) => (
+      <section class="section wrap" aria-labelledby={section.id}>
+        <h2 id={section.id}>
+          {section.heading}
+          {section.placeholder && <Placeholder />}
+        </h2>
+        <ul class="offer-list">
+          {section.items.map((item) => (
+            <li>
+              <p>
+                {item.text}
+                {item.placeholder && <Placeholder />}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

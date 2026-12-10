@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import OfferingList from '../components/OfferingList.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { loadOrdered, loadPage, loadPractice } from '../lib/content';
+import rally from '../assets/photos/stand-up-for-science.jpg';
+
+const { data, Content } = await loadPage('community');
+const practice = await loadPractice();
+const offerings = (await loadOrdered('offerings')).filter(
+  (item) => item.data.doors.includes('community') || item.data.doors.includes('all'),
+);
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+  </header>
+  <div class="wrap split">
+    <Photo
+      src={rally}
+      alt="Amy H. Thân with others at a Stand Up for Science rally, holding signs in support of research."
+      caption="Amy H. Thân at a Stand Up for Science rally."
+      position="center 15%"
+      eager
+      ratio="3 / 4"
+    />
+    <div class="prose">
+      <Content />
+      <p>
+        <Placeholder /> Final art, a publisher, and a publication date for Built Different are not set.
+      </p>
+    </div>
+  </div>
+  <section class="section wrap" aria-labelledby="community-work">
+    <header class="section-head">
+      <p class="kicker">This door</p>
+      <h2 id="community-work">On this shelf.</h2>
+    </header>
+    <OfferingList items={offerings.map((item) => item.data)} />
+    <p><a href="/referral">Request a Regional Center referral</a></p>
+  </section>
+  <CtaBand calendly={practice.calendly} />
+</Base>

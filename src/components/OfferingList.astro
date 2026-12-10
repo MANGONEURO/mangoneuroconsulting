@@ -1,0 +1,29 @@
+---
+import Placeholder from './Placeholder.astro';
+
+interface Item {
+  title: string;
+  meta: string;
+  summary: string;
+  placeholder: boolean;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="offer-list">
+  {
+    items.map((item) => (
+      <li>
+        <p class="meta-line">{item.meta}</p>
+        <h3>
+          {item.title}
+          {item.placeholder && <Placeholder />}
+        </h3>
+        <p>{item.summary}</p>
+      </li>
+    ))
+  }
+</ul>

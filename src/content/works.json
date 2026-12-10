@@ -1,0 +1,38 @@
+[
+  {
+    "id": "commission-1",
+    "order": 1,
+    "list": "commissioned",
+    "title": "Commissioned work",
+    "meta": "Year placeholder",
+    "summary": "This entry is not a real commission. Replace the title, year, and summary when a finished work is ready to list.",
+    "placeholder": true
+  },
+  {
+    "id": "commission-2",
+    "order": 2,
+    "list": "commissioned",
+    "title": "Commissioned work",
+    "meta": "Year placeholder",
+    "summary": "A second empty slot for a finished commission. Do not invent a title to fill it.",
+    "placeholder": true
+  },
+  {
+    "id": "forthcoming-1",
+    "order": 3,
+    "list": "forthcoming",
+    "title": "Forthcoming work",
+    "meta": "Date placeholder",
+    "summary": "This entry is not a scheduled publication. Replace it when a forthcoming work is actually planned.",
+    "placeholder": true
+  },
+  {
+    "id": "forthcoming-2",
+    "order": 4,
+    "list": "forthcoming",
+    "title": "Forthcoming work",
+    "meta": "Date placeholder",
+    "summary": "A second empty slot. Leave the badge in place until the practice confirms the work.",
+    "placeholder": true
+  }
+]

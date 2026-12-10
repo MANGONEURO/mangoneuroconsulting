@@ -1,0 +1,140 @@
+{
+  "record": {
+    "downloadLabel": "CV PDF",
+    "downloadHref": null,
+    "sections": [
+      {
+        "id": "roles",
+        "heading": "Roles",
+        "placeholder": false,
+        "items": [
+          {
+            "text": "Founder & Principal Consultant, MANGO Neuroconsulting LLC. Marina del Rey, California.",
+            "placeholder": false
+          },
+          {
+            "text": "Senior Mentor & Training Consultant, Another Degree (October 2025–present).",
+            "placeholder": false
+          },
+          {
+            "text": "President, UCSD GOLD (August 2026–present).",
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "heading": "Education",
+        "placeholder": false,
+        "items": [
+          {
+            "text": "Ph.D., Neuroscience Interdepartmental Program, University of California, Los Angeles, 2021–2026. Advisor: Shulamite A. Green, Ph.D., SCAN Lab.",
+            "placeholder": false
+          },
+          {
+            "text": "Dissertation: Salience Attribution and Sensory Over-Responsivity in Autism Spectrum Disorder: An Integrated Neuroimaging and Neuromodulation Study.",
+            "placeholder": false
+          },
+          {
+            "text": "B.S., Physiology and Neuroscience, University of California, San Diego, 2020. Business minor, Organizational Behavior.",
+            "placeholder": false
+          },
+          {
+            "text": "PEERS certified provider, UCLA, 2024–2025.",
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "heading": "Research",
+        "placeholder": false,
+        "items": [
+          {
+            "text": "Atypical salience allocation: sensory noise over-prioritized at the expense of social relevance. fMRI and network dynamics. TMS stays in the lab. Study 3 is research, not a service.",
+            "placeholder": false
+          },
+          {
+            "text": "SCAN Lab, UCLA Semel Institute — Shulamite A. Green, Ph.D. (2021–2026).",
+            "placeholder": false
+          },
+          {
+            "text": "IDEA Lab, UCLA Semel Institute — Mirella Dapretto, Ph.D. (2022–2026).",
+            "placeholder": false
+          },
+          {
+            "text": "Ahmanson-Lovelace Brain Mapping Center, UCLA (2021–2026).",
+            "placeholder": false
+          },
+          {
+            "text": "Pineda Cognitive Neuroscience Lab, UC San Diego (2018–2020).",
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "id": "publications",
+        "heading": "Selected writing",
+        "placeholder": false,
+        "items": [
+          {
+            "text": "2024. Than et al. Sensory salience processing deficit in autism and autistic traits: Relationship to over-responsivity and social symptoms. Autism Research.",
+            "placeholder": false
+          },
+          {
+            "text": "2026. Sensory salience attribution and its role in sensory over-responsivity in autism spectrum disorder. UCLA Electronic Theses and Dissertations.",
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "id": "teaching",
+        "heading": "Teaching",
+        "placeholder": false,
+        "items": [
+          { "text": "UCLA Undergraduate Research Center.", "placeholder": false },
+          { "text": "Grad STRIVE.", "placeholder": false },
+          { "text": "NS10 / LS110.", "placeholder": false },
+          {
+            "text": "Senior Mentor & Training Consultant, Another Degree (October 2025–present).",
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "id": "past-talks",
+        "heading": "Selected past presentations",
+        "placeholder": false,
+        "items": [
+          {
+            "text": "2026. UCLA CNSI and Brain Research Institute 26th Annual Science Poster Session. Los Angeles.",
+            "placeholder": false
+          },
+          {
+            "text": "2025. International Society for Autism Research Annual Meeting. Seattle.",
+            "placeholder": false
+          },
+          {
+            "text": "2024. International Society for Autism Research Annual Meeting. Melbourne.",
+            "placeholder": false
+          },
+          {
+            "text": "2023. 52nd Annual Meeting of the Society for Neuroscience. Washington, D.C.",
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "id": "unpasted",
+        "heading": "Not yet pasted",
+        "placeholder": true,
+        "items": [
+          {
+            "text": "Grants, service, and the rest of the paper list are not on this page yet. They belong in the CV file when it is ready.",
+            "placeholder": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "linkedin",
+    "order": 1,
+    "name": "LinkedIn",
+    "href": "https://www.linkedin.com/in/amythan",
+    "placeholder": false
+  },
+  {
+    "id": "instagram",
+    "order": 2,
+    "name": "Instagram",
+    "href": null,
+    "placeholder": true
+  },
+  {
+    "id": "other",
+    "order": 3,
+    "name": "Other networks",
+    "href": null,
+    "placeholder": true
+  }
+]

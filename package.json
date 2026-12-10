@@ -1,0 +1,21 @@
+{
+  "name": "mangoneuroconsulting",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static marketing site for MANGO Neuroconsulting LLC.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint:copy": "node scripts/lint-copy.mjs"
+  },
+  "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}

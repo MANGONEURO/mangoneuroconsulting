@@ -1,0 +1,32 @@
+[
+  {
+    "id": "update-1",
+    "order": 1,
+    "dateLabel": "Date placeholder",
+    "network": "Instagram",
+    "title": "Update title",
+    "body": "Placeholder copy. Paste a short summary by hand. This card is not a live embed and does not load a third-party tracker.",
+    "href": null,
+    "placeholder": true
+  },
+  {
+    "id": "update-2",
+    "order": 2,
+    "dateLabel": "Date placeholder",
+    "network": "LinkedIn",
+    "title": "Update title",
+    "body": "Placeholder copy. A real post summary can replace this sentence. No network script is loaded with the card.",
+    "href": null,
+    "placeholder": true
+  },
+  {
+    "id": "update-3",
+    "order": 3,
+    "dateLabel": "Date placeholder",
+    "network": "Other network",
+    "title": "Update title",
+    "body": "Placeholder copy for a network that is not linked yet. Add the network name when the account exists.",
+    "href": null,
+    "placeholder": true
+  }
+]

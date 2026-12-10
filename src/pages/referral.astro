@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import Placeholder from '../components/Placeholder.astro';
+import External from '../components/External.astro';
+import { loadOrdered, loadPage, loadPractice } from '../lib/content';
+
+const { data, Content } = await loadPage('referral');
+const practice = await loadPractice();
+const vendor = await loadOrdered('vendor');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+    <div class="lede prose"><Content /></div>
+  </header>
+  <section class="section wrap" aria-labelledby="vendor-heading">
+    <h2 id="vendor-heading">Vendor details</h2>
+    <dl class="vendor">
+      {
+        vendor.map((item) => (
+          <div>
+            <dt>{item.data.label}</dt>
+            <dd>
+              {item.data.value}
+              {item.data.placeholder && <Placeholder />}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+  <section class="section wrap" aria-labelledby="request-heading">
+    <h2 id="request-heading">Request a referral</h2>
+    <p class="note" role="note">{practice.disclaimer}</p>
+    <p>
+      <External class="btn" href={practice.calendly}>Book the 30-minute consult</External>
+    </p>
+    <InquiryForm email={practice.email} subject="Regional Center referral request" intent="referral" />
+  </section>
+</Base>

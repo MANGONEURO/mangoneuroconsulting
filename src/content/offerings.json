@@ -1,0 +1,110 @@
+[
+  {
+    "id": "discovery",
+    "order": 1,
+    "doors": ["all"],
+    "title": "30-minute discovery",
+    "meta": "Phone · complimentary",
+    "summary": "A preliminary conversation about goals, load, and which door fits. Educational. Not a diagnosis.",
+    "placeholder": false
+  },
+  {
+    "id": "coaching",
+    "order": 2,
+    "doors": ["individuals"],
+    "title": "Adaptive skills coaching",
+    "meta": "About three hours · in person · Marina del Rey",
+    "summary": "A tailored session for adults navigating responsibility, work, and life transitions. Strength-based executive-function support, not a deficit lecture. Discovery comes first.",
+    "placeholder": false
+  },
+  {
+    "id": "coffee",
+    "order": 3,
+    "doors": ["individuals"],
+    "title": "Coffee or tea chat",
+    "meta": "About one hour · ages 21+ · Marina del Rey",
+    "summary": "A low-pressure hour over espresso or tea in a private café setting. For when a kitchen thinks more clearly than an office.",
+    "placeholder": false
+  },
+  {
+    "id": "lunch",
+    "order": 4,
+    "doors": ["individuals", "community"],
+    "title": "Lunch & Learn",
+    "meta": "Bring your own lunch · neurodivergent pace",
+    "summary": "A structured, low-stakes social hour. A casual meal and real-time social navigation, without a performance requirement.",
+    "placeholder": false
+  },
+  {
+    "id": "scholar",
+    "order": 5,
+    "doors": ["individuals", "institutions"],
+    "title": "Making of the Modern Scholar",
+    "meta": "Seminar · research and academic navigation",
+    "summary": "How to choose a research topic, how to meet faculty, and how to do scholarly work without burning the circuit.",
+    "placeholder": false
+  },
+  {
+    "id": "pos",
+    "order": 6,
+    "doors": ["community"],
+    "title": "Regional Center referral",
+    "meta": "Educational consulting · authorization first",
+    "summary": "Academic coaching and adaptive skills when a Regional Center authorization is in place. No session without that authorization verified. Vendor details that are still unknown are marked on the referral page.",
+    "placeholder": false
+  },
+  {
+    "id": "room",
+    "order": 7,
+    "doors": ["institutions"],
+    "title": "Room before character",
+    "meta": "Named session · institutions",
+    "summary": "Cognition starts with the signal. Audit the room before you ask people to push through it.",
+    "placeholder": false
+  },
+  {
+    "id": "equipment",
+    "order": 8,
+    "doors": ["institutions"],
+    "title": "Equipment before grit",
+    "meta": "Named session · the Dial",
+    "summary": "Name the number. Put equipment in the room. Do not ask for grit from an overloaded circuit.",
+    "placeholder": false
+  },
+  {
+    "id": "faculty",
+    "order": 9,
+    "doors": ["institutions"],
+    "title": "Faculty session",
+    "meta": "Campus or video · discussed after consult",
+    "summary": "One named session on a campus or by video. Service packages are discussed after the initial consult.",
+    "placeholder": false
+  },
+  {
+    "id": "half-day",
+    "order": 10,
+    "doors": ["institutions"],
+    "title": "Half-day working session",
+    "meta": "Discussed after consult",
+    "summary": "Room, the Dial, and mentoring language across a half day. Service packages are discussed after the initial consult.",
+    "placeholder": false
+  },
+  {
+    "id": "full-day",
+    "order": 11,
+    "doors": ["institutions"],
+    "title": "Full-day working session",
+    "meta": "Discussed after consult",
+    "summary": "A full day paced so people can stay in range. Service packages are discussed after the initial consult.",
+    "placeholder": false
+  },
+  {
+    "id": "module",
+    "order": 12,
+    "doors": ["institutions"],
+    "title": "Written module",
+    "meta": "Discussed after consult",
+    "summary": "Curriculum a team can run without a live date. Service packages are discussed after the initial consult.",
+    "placeholder": false
+  }
+]

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import OfferingList from '../components/OfferingList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { loadOrdered, loadPage, loadPractice } from '../lib/content';
+import talk from '../assets/photos/talk-my-journey.jpg';
+
+const { data, Content } = await loadPage('institutions');
+const practice = await loadPractice();
+const offerings = (await loadOrdered('offerings')).filter(
+  (item) => item.data.doors.includes('institutions') || item.data.doors.includes('all'),
+);
+const room = await loadOrdered('room');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+  </header>
+  <div class="wrap split">
+    <Photo
+      src={talk}
+      alt="Amy H. Thân speaking beside a projected slide titled My journey as a Researcher."
+      caption="Amy H. Thân, speaking on a research path."
+      position="30% 72%"
+      eager
+      ratio="4 / 5"
+    />
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+  <section class="section wrap" aria-labelledby="inst-work">
+    <header class="section-head">
+      <p class="kicker">This door</p>
+      <h2 id="inst-work">Named sessions and formats.</h2>
+    </header>
+    <OfferingList items={offerings.map((item) => item.data)} />
+  </section>
+  <section class="section wrap" id="room" aria-labelledby="room-heading">
+    <header class="section-head">
+      <p class="kicker">Audit the room</p>
+      <h2 id="room-heading">Five axes. Climate, not confession.</h2>
+    </header>
+    <p class="lede">
+      One point if it helps, zero if it fights the person who has to work there. If three of five are hostile, the performance problem may be the architecture.
+    </p>
+    <ul class="offer-list">
+      {
+        room.map((axis) => (
+          <li>
+            <p class="meta-line">{axis.data.axis}</p>
+            <p>{axis.data.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <CtaBand calendly={practice.calendly} />
+</Base>

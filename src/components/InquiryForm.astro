@@ -1,0 +1,96 @@
+---
+/**
+ * TODO: point this form at Formspree when an endpoint exists.
+ * Replace action with https://formspree.io/f/REPLACE and method="post",
+ * then delete the mailto submit script. Until then the action is mailto.
+ */
+interface Props {
+  email: string;
+  subject: string;
+  intent: 'consult' | 'referral';
+}
+const { email, subject, intent } = Astro.props;
+const action = `mailto:${email}`;
+---
+
+<form class="form" action={action} method="post" enctype="text/plain" data-mailto data-subject={subject}>
+  <div class="form-grid">
+    <label class="field">
+      <span>Name</span>
+      <input name="Name" type="text" autocomplete="name" required />
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input name="Email" type="email" autocomplete="email" required />
+    </label>
+    <label class="field">
+      <span>Phone <span class="muted">(optional)</span></span>
+      <input name="Phone" type="tel" autocomplete="tel" />
+    </label>
+    {
+      intent === 'consult' ? (
+        <label class="field">
+          <span>Which door</span>
+          <select name="Door" required>
+            <option value="">Choose one</option>
+            <option>Individuals & Families</option>
+            <option>Community</option>
+            <option>Institutions</option>
+            <option>Not sure</option>
+          </select>
+        </label>
+      ) : (
+        <label class="field">
+          <span>Your role</span>
+          <select name="Role" required>
+            <option value="">Choose one</option>
+            <option>Family member</option>
+            <option>Case manager</option>
+            <option>Other</option>
+          </select>
+        </label>
+      )
+    }
+    {
+      intent === 'referral' && (
+        <label class="field full">
+          <span>Regional Center</span>
+          <input name="Regional Center" type="text" required />
+        </label>
+      )
+    }
+    <label class="field full">
+      <span>{intent === 'referral' ? 'What educational consulting are you requesting?' : 'What would you like to discuss?'}</span>
+      <textarea name="Message" required></textarea>
+    </label>
+  </div>
+  <p class="hp">
+    <label>
+      Leave blank
+      <input name="_gotcha" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+  <div class="form-actions">
+    <button class="btn" type="submit">Email this inquiry</button>
+    <p class="note">Opens your email app addressed to {email}. Nothing is stored on this website.</p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll('form[data-mailto]').forEach((node) => {
+    const form = node as HTMLFormElement;
+    form.addEventListener('submit', (event) => {
+      const action = form.getAttribute('action') || '';
+      if (!action.startsWith('mailto:')) return;
+      event.preventDefault();
+      const data = new FormData(form);
+      const lines: string[] = [];
+      for (const [key, value] of data.entries()) {
+        if (String(key).startsWith('_')) continue;
+        lines.push(`${key}: ${value}`);
+      }
+      const subject = form.getAttribute('data-subject') || 'Inquiry';
+      window.location.href = `${action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;
+    });
+  });
+</script>

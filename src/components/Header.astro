@@ -1,0 +1,137 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import MangoMark from './MangoMark.astro';
+import External from './External.astro';
+import { currentPath } from '../lib/content';
+
+interface Props {
+  practice: CollectionEntry<'site'>['data'];
+  nav: CollectionEntry<'nav'>[];
+}
+const { practice, nav } = Astro.props;
+const path = currentPath(Astro.url.pathname);
+const doors = nav.filter((item) => item.data.group === 'door');
+const groups = [
+  { id: 'door', label: 'Doors' },
+  { id: 'studio', label: 'Studio' },
+  { id: 'practice', label: 'Practice' },
+] as const;
+
+function current(href: string) {
+  return currentPath(href) === path ? 'page' : undefined;
+}
+---
+
+<div class="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="MANGO Neuroconsulting, home">
+      <MangoMark />
+      <span>
+        <span class="brand-name">MANGO</span>
+        <span class="brand-sub">Neuroconsulting</span>
+      </span>
+    </a>
+    <nav class="primary-nav" aria-label="Doors">
+      {
+        doors.map((item) => (
+          <a href={item.data.href} aria-current={current(item.data.href)}>
+            {item.data.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="calm" data-calm-toggle aria-pressed="false">
+        Calm
+      </button>
+      <External class="btn" href={practice.calendly}>
+        <span class="btn-short">Book</span>
+        <span class="btn-long">Book a consult</span>
+      </External>
+      <button
+        type="button"
+        class="menu-btn"
+        data-menu
+        aria-expanded="false"
+        aria-controls="site-index"
+        aria-label="Site index"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        </svg>
+        <span class="menu-label">Index</span>
+      </button>
+    </div>
+  </header>
+  <p class="disclaimer wrap" role="note">{practice.disclaimer}</p>
+  <div id="site-index" class="index-panel" hidden>
+    <div class="wrap index-grid">
+      {
+        groups.map((group) => (
+          <div>
+            <p class="kicker index-label">{group.label}</p>
+            <nav aria-label={group.label}>
+              {nav
+                .filter((item) => item.data.group === group.id)
+                .map((item) => (
+                  <a href={item.data.href} aria-current={current(item.data.href)}>
+                    {item.data.label}
+                  </a>
+                ))}
+            </nav>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <p class="sr-only" data-calm-status aria-live="polite">Calm mode off</p>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const calmButton = document.querySelector('[data-calm-toggle]');
+  const calmStatus = document.querySelector('[data-calm-status]');
+  const menuButton = document.querySelector('[data-menu]');
+  const panel = document.querySelector('#site-index');
+
+  function setCalm(on: boolean) {
+    if (on) root.dataset.calm = 'true';
+    else delete root.dataset.calm;
+    calmButton?.setAttribute('aria-pressed', String(on));
+    if (calmStatus) calmStatus.textContent = on ? 'Calm mode on' : 'Calm mode off';
+    try {
+      localStorage.setItem('mango-calm', on ? 'on' : 'off');
+    } catch {
+      /* storage unavailable */
+    }
+  }
+
+  calmButton?.addEventListener('click', () => {
+    setCalm(root.dataset.calm !== 'true');
+  });
+  setCalm(root.dataset.calm === 'true');
+
+  function setMenu(open: boolean) {
+    if (!(panel instanceof HTMLElement) || !(menuButton instanceof HTMLButtonElement)) return;
+    const wasOpen = !panel.hidden;
+    panel.hidden = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close site index' : 'Site index');
+    if (open) {
+      const first = panel.querySelector('a');
+      if (first instanceof HTMLElement) first.focus();
+    } else if (wasOpen) {
+      menuButton.focus();
+    }
+  }
+
+  menuButton?.addEventListener('click', () => {
+    if (!(panel instanceof HTMLElement)) return;
+    setMenu(panel.hidden);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenu(false);
+  });
+</script>

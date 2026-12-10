@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { loadOrdered, loadPage } from '../lib/content';
+
+const { data, Content } = await loadPage('works');
+const works = await loadOrdered('works');
+const lists = [
+  { id: 'commissioned', heading: 'Commissioned' },
+  { id: 'forthcoming', heading: 'Forthcoming' },
+] as const;
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+    <div class="lede prose"><Content /></div>
+  </header>
+  {
+    lists.map((list) => (
+      <section class="section wrap" aria-labelledby={`${list.id}-heading`}>
+        <h2 id={`${list.id}-heading`}>{list.heading}</h2>
+        <ul class="card-list">
+          {works
+            .filter((item) => item.data.list === list.id)
+            .map((item) => (
+              <li class="card">
+                <p class="meta-line">{item.data.meta}</p>
+                <h3>
+                  {item.data.title}
+                  {item.data.placeholder && <Placeholder />}
+                </h3>
+                <p>{item.data.summary}</p>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
