@@ -1,0 +1,37 @@
+[
+  {
+    "id": "name",
+    "order": 1,
+    "label": "Vendor name",
+    "value": "MANGO Neuroconsulting LLC",
+    "placeholder": false
+  },
+  {
+    "id": "number",
+    "order": 2,
+    "label": "Vendor number",
+    "value": "Not posted",
+    "placeholder": true
+  },
+  {
+    "id": "listing",
+    "order": 3,
+    "label": "Listing status",
+    "value": "Not posted",
+    "placeholder": true
+  },
+  {
+    "id": "counties",
+    "order": 4,
+    "label": "Counties served",
+    "value": "Not posted",
+    "placeholder": true
+  },
+  {
+    "id": "codes",
+    "order": 5,
+    "label": "Purchase-of-service codes the practice describes",
+    "value": "620 · 605 · 028 — confirm with the Regional Center",
+    "placeholder": false
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "partner-1",
+    "order": 1,
+    "name": "Partner name",
+    "relationship": "Affiliate",
+    "summary": "Placeholder. No affiliate relationship is claimed. Add the name and a real URL only after it is confirmed.",
+    "href": null,
+    "placeholder": true
+  },
+  {
+    "id": "partner-2",
+    "order": 2,
+    "name": "Partner name",
+    "relationship": "Collaboration",
+    "summary": "Placeholder. This card does not name an organization. Replace it when a collaboration is public.",
+    "href": null,
+    "placeholder": true
+  },
+  {
+    "id": "partner-3",
+    "order": 3,
+    "name": "Partner name",
+    "relationship": "Lecture sponsor",
+    "summary": "Placeholder. A sponsor of free online lectures can be listed here later. None is listed now.",
+    "href": null,
+    "placeholder": true
+  }
+]

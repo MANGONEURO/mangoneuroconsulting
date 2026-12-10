@@ -1,0 +1,29 @@
+---
+import Placeholder from './Placeholder.astro';
+
+interface Item {
+  quote: string;
+  attribution: string;
+  placeholder: boolean;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<div class="card-list">
+  {
+    items.map((item) => (
+      <blockquote class="quote">
+        <p>
+          {item.quote}
+          {item.placeholder && <Placeholder />}
+        </p>
+        <footer>
+          <cite>{item.attribution}</cite>
+        </footer>
+      </blockquote>
+    ))
+  }
+</div>

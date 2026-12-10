@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import External from '../components/External.astro';
+import { loadPage, loadPractice } from '../lib/content';
+
+const { data, Content } = await loadPage('get-involved');
+const practice = await loadPractice();
+const mail = (subject: string) =>
+  `mailto:${practice.email}?subject=${encodeURIComponent(subject)}`;
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+    <div class="lede prose"><Content /></div>
+  </header>
+  <section class="section wrap">
+    <div class="involve-grid">
+      <article class="highlight" id="volunteer">
+        <h2>Volunteer</h2>
+        <p>Offer time for lectures, room setup, or notes. Say what you can actually do, and when.</p>
+        <a href={mail('Volunteer')}>Write about volunteering</a>
+      </article>
+      <article class="highlight" id="partner">
+        <h2>Partner</h2>
+        <p>Schools, labs, and companies that want educational work in the room. A fit note comes before a date.</p>
+        <a href={mail('Partnership')}>Write about a partnership</a>
+      </article>
+      <article class="highlight" id="sponsor">
+        <h2>Sponsor a lecture</h2>
+        <p>Fund a free online lecture for a public audience. The lecture stays educational, and attendance stays free.</p>
+        <a href={mail('Sponsor a free online lecture')}>Write about sponsorship</a>
+      </article>
+    </div>
+  </section>
+  <section class="section wrap" id="seek">
+    <header class="section-head">
+      <p class="kicker">Seek services</p>
+      <h2>To consult, start with the first conversation.</h2>
+    </header>
+    <p>{practice.disclaimer}</p>
+    <p>
+      <External class="btn" href={practice.calendly}>Book a 30-minute consult</External>
+    </p>
+    <p><a href="/consult">Use the inquiry form</a></p>
+  </section>
+</Base>

@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { loadOrdered, loadPage, loadPractice } from '../lib/content';
+import reading from '../assets/photos/reading-with-mango.jpg';
+import rally from '../assets/photos/stand-up-for-science.jpg';
+import talk from '../assets/photos/talk-my-journey.jpg';
+
+const { data, Content } = await loadPage('home');
+const practice = await loadPractice();
+const doors = await loadOrdered('doors');
+
+const photos = {
+  individuals: {
+    src: reading,
+    alt: 'A dog sleeps under a teal blanket beside open books, while a person reads on a sofa.',
+    position: 'center 42%',
+  },
+  community: {
+    src: rally,
+    alt: 'Amy H. Thân with others at a Stand Up for Science rally, holding signs in support of research.',
+    position: 'center 18%',
+  },
+  institutions: {
+    src: talk,
+    alt: 'Amy H. Thân speaking beside a projected slide titled My journey as a Researcher.',
+    position: '28% 78%',
+  },
+} as const;
+---
+
+<Base title={data.title} description={data.description}>
+  <section class="hero wrap">
+    <div class="hero-main">
+      <p class="kicker">{data.kicker}</p>
+      <p class="expansion">{practice.expansion}</p>
+      <h1 class="display">
+        Respect the <span class="mark">Nervous System.</span>
+      </h1>
+    </div>
+    <div class="hero-side">
+      <p class="pull">{practice.taglineSecondary}.</p>
+      <div class="lede prose"><Content /></div>
+      <p class="meta">{practice.founder} · {practice.role}</p>
+    </div>
+  </section>
+  <hr class="rule" />
+  <section class="section wrap-wide" aria-labelledby="doors-heading">
+    <header class="section-head">
+      <p class="kicker">01 — Doors</p>
+      <h2 id="doors-heading">Three rooms. One practice.</h2>
+    </header>
+    <div class="door-grid">
+      {
+        doors.map((door, index) => {
+          const photo = photos[door.id as keyof typeof photos];
+          return (
+            <a class="door" href={door.data.href}>
+              <Photo
+                src={photo.src}
+                alt={photo.alt}
+                position={photo.position}
+                eager={index === 0}
+                sizes="(min-width: 1100px) 30vw, (min-width: 768px) 40vw, 100vw"
+              />
+              <span class="door-index">{door.data.index}</span>
+              <h3>{door.data.title}</h3>
+              <p>{door.data.summary}</p>
+              <span class="door-go">Enter</span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+  <section class="section wrap" aria-labelledby="holds-heading">
+    <header class="section-head">
+      <p class="kicker">02 — From the rooms</p>
+      <h2 id="holds-heading">What each door holds.</h2>
+    </header>
+    <div class="highlight-grid">
+      {
+        doors.map((door) => (
+          <article class="highlight">
+            <h3>{door.data.title}</h3>
+            <ul>
+              {door.data.highlights.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+            <a href={door.data.href}>Read {door.data.title}</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <section class="section wrap" aria-labelledby="also-heading">
+    <header class="section-head">
+      <p class="kicker">03 — Also</p>
+      <h2 id="also-heading">Works, talks, and a way in.</h2>
+    </header>
+    <ul class="link-row">
+      <li><a href="/works">Works</a></li>
+      <li><a href="/updates">Updates</a></li>
+      <li><a href="/talks">Upcoming talks</a></li>
+      <li><a href="/cv">CV</a></li>
+      <li><a href="/get-involved">Get involved</a></li>
+      <li><a href="/consult">Consulting inquiry</a></li>
+    </ul>
+  </section>
+  <CtaBand calendly={practice.calendly} />
+</Base>

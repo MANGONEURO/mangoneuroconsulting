@@ -1,0 +1,16 @@
+---
+import External from './External.astro';
+interface Props {
+  calendly: string;
+  heading?: string;
+}
+const { calendly, heading = 'Start with a 30-minute consult.' } = Astro.props;
+---
+
+<aside class="cta-band">
+  <div class="wrap cta-inner">
+    <p class="kicker">Initial consult</p>
+    <h2>{heading}</h2>
+    <External class="btn" href={calendly}>Book a 30-minute consult</External>
+  </div>
+</aside>

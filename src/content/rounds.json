@@ -1,0 +1,20 @@
+[
+  {
+    "id": "stay",
+    "order": 1,
+    "title": "Stay",
+    "text": "Hold the Dial in a usable band while load rises."
+  },
+  {
+    "id": "signal",
+    "order": 2,
+    "title": "Signal",
+    "text": "Working memory and salience. Task in, noise out."
+  },
+  {
+    "id": "speak",
+    "order": 3,
+    "title": "Speak",
+    "text": "Timed rooms. Strength-based communication under pressure."
+  }
+]

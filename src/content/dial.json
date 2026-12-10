@@ -1,0 +1,30 @@
+[
+  {
+    "id": "protect",
+    "order": 1,
+    "range": "1–3",
+    "name": "Protect",
+    "text": "Low fuel. Quiet, water, a shorter list."
+  },
+  {
+    "id": "usable",
+    "order": 2,
+    "range": "4–6",
+    "name": "Usable",
+    "text": "One hard thing, then a buffer."
+  },
+  {
+    "id": "spark",
+    "order": 3,
+    "range": "7–8",
+    "name": "Spark",
+    "text": "Teaching, writing, sparring with an idea."
+  },
+  {
+    "id": "flood",
+    "order": 4,
+    "range": "9–10",
+    "name": "Flood",
+    "text": "Do not send the email. Do not grade angry."
+  }
+]

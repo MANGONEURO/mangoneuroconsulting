@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { loadPage, loadPractice } from '../lib/content';
+import desk from '../assets/photos/desk-headphones.jpg';
+import brain from '../assets/photos/brain-mapping-center.jpg';
+
+const { data, Content } = await loadPage('about');
+const practice = await loadPractice();
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{practice.founder}</h1>
+    <p class="lede">{practice.role} · {practice.location}</p>
+  </header>
+  <div class="wrap split">
+    <Photo
+      src={desk}
+      alt="Amy H. Thân at a desk, wearing headphones and glasses, with one hand resting at her chin."
+      caption="Headphones on. The work is quiet on purpose."
+      position="center 28%"
+      eager
+      ratio="4 / 5"
+    />
+    <div class="prose">
+      <Content />
+      <p>
+        <a href={`mailto:${practice.email}`}>{practice.email}</a><br />
+        <a href={`tel:${practice.phoneTel}`}>{practice.phoneDisplay}</a>
+      </p>
+    </div>
+  </div>
+  <div class="solo wrap">
+    <Photo
+      src={brain}
+      alt="Amy and her mom smiling outside the Ahmanson-Lovelace Brain Mapping Center at UCLA."
+      position="center 68%"
+      eager
+      ratio="5 / 4"
+      sizes="(min-width: 900px) 42rem, 100vw"
+      caption="My mom, my biggest role model, visiting my graduate student office. She has since joined my work bringing neuroscience education to Vietnamese-speaking audiences."
+    />
+  </div>
+</Base>

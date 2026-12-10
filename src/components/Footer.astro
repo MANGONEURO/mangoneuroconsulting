@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import External from './External.astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  practice: CollectionEntry<'site'>['data'];
+  nav: CollectionEntry<'nav'>[];
+  socials: CollectionEntry<'socials'>[];
+}
+const { practice, nav, socials } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">MANGO</p>
+      <p>{practice.expansion}</p>
+      <p>{practice.disclaimer}</p>
+    </div>
+    <div>
+      <p class="kicker">Visit</p>
+      <ul class="footer-links">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.data.href}>{item.data.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Contact</p>
+      <ul class="footer-links">
+        <li><a href={`mailto:${practice.email}`}>{practice.email}</a></li>
+        <li><a href={`tel:${practice.phoneTel}`}>{practice.phoneDisplay}</a></li>
+        <li>{practice.location}</li>
+      </ul>
+      <ul class="social-list">
+        {
+          socials.map((item) => (
+            <li>
+              {item.data.href ? (
+                <External href={item.data.href}>{item.data.name}</External>
+              ) : (
+                <span>
+                  {item.data.name} <Placeholder />
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <p class="copy wrap">{practice.copyright}</p>
+</footer>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import External from '../components/External.astro';
+import { loadOrdered, loadPage } from '../lib/content';
+
+const { data, Content } = await loadPage('talks');
+const talks = await loadOrdered('talks');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+    <div class="lede prose"><Content /></div>
+  </header>
+  <section class="section wrap">
+    <ul class="card-list">
+      {
+        talks.map((item) => (
+          <li class="card">
+            <p class="meta-line">{item.data.dateLabel}</p>
+            <h2>
+              {item.data.title}
+              {item.data.placeholder && <Placeholder />}
+            </h2>
+            <p>
+              {item.data.host}. {item.data.location}.
+            </p>
+            {item.data.href ? (
+              <p>
+                <External href={item.data.href}>Event link</External>
+              </p>
+            ) : (
+              <p>
+                Event link <Placeholder />
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

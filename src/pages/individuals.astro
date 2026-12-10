@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import OfferingList from '../components/OfferingList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { loadOrdered, loadPage, loadPractice } from '../lib/content';
+import reading from '../assets/photos/reading-with-mango.jpg';
+
+const { data, Content } = await loadPage('individuals');
+const practice = await loadPractice();
+const offerings = (await loadOrdered('offerings')).filter(
+  (item) => item.data.doors.includes('individuals') || item.data.doors.includes('all'),
+);
+const dial = await loadOrdered('dial');
+const rounds = await loadOrdered('rounds');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+  </header>
+  <div class="wrap split">
+    <Photo
+      src={reading}
+      alt="A dog sleeps under a teal blanket beside open books, while a person reads on a sofa."
+      caption="A quiet room. Individuals and families start here."
+      position="center 40%"
+      eager
+      ratio="4 / 5"
+    />
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+  <section class="section wrap" aria-labelledby="work-heading">
+    <header class="section-head">
+      <p class="kicker">This door</p>
+      <h2 id="work-heading">How the work is shaped.</h2>
+    </header>
+    <OfferingList items={offerings.map((item) => item.data)} />
+  </section>
+  <section class="section wrap" id="dial" aria-labelledby="dial-heading">
+    <header class="section-head">
+      <p class="kicker">The Dial</p>
+      <h2 id="dial-heading">Number, then equipment.</h2>
+    </header>
+    <ol class="scale">
+      {
+        dial.map((band) => (
+          <li>
+            <span class="scale-range">{band.data.range}</span>
+            <h3>{band.data.name}</h3>
+            <p>{band.data.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <h3 class="kicker" style="margin-top:2.5rem">Lock In</h3>
+    <ol class="rounds">
+      {
+        rounds.map((round) => (
+          <li>
+            <h3>{round.data.title}</h3>
+            <p>{round.data.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+  <CtaBand calendly={practice.calendly} />
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import External from '../components/External.astro';
+import { loadOrdered, loadPage } from '../lib/content';
+
+const { data, Content } = await loadPage('partners');
+const partners = await loadOrdered('partners');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+    <div class="lede prose"><Content /></div>
+  </header>
+  <section class="section wrap" aria-labelledby="partner-heading">
+    <h2 id="partner-heading">Cards</h2>
+    <ul class="card-list cols-2">
+      {
+        partners.map((item) => (
+          <li class="card">
+            <p class="meta-line">{item.data.relationship}</p>
+            <h3>
+              {item.data.name}
+              {item.data.placeholder && <Placeholder />}
+            </h3>
+            <p>{item.data.summary}</p>
+            {item.data.href ? (
+              <p>
+                <External href={item.data.href}>Visit</External>
+              </p>
+            ) : (
+              <p>
+                Link <Placeholder />
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

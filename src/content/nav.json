@@ -1,0 +1,15 @@
+[
+  { "id": "individuals", "order": 1, "href": "/individuals", "label": "Individuals & Families", "group": "door" },
+  { "id": "community", "order": 2, "href": "/community", "label": "Community", "group": "door" },
+  { "id": "institutions", "order": 3, "href": "/institutions", "label": "Institutions", "group": "door" },
+  { "id": "works", "order": 4, "href": "/works", "label": "Works", "group": "studio" },
+  { "id": "updates", "order": 5, "href": "/updates", "label": "Updates", "group": "studio" },
+  { "id": "talks", "order": 6, "href": "/talks", "label": "Talks", "group": "studio" },
+  { "id": "testimonials", "order": 7, "href": "/testimonials", "label": "Testimonials", "group": "studio" },
+  { "id": "about", "order": 8, "href": "/about", "label": "About Amy", "group": "practice" },
+  { "id": "cv", "order": 9, "href": "/cv", "label": "CV", "group": "practice" },
+  { "id": "consult", "order": 10, "href": "/consult", "label": "Consulting inquiry", "group": "practice" },
+  { "id": "referral", "order": 11, "href": "/referral", "label": "Regional Center referral", "group": "practice" },
+  { "id": "partners", "order": 12, "href": "/partners", "label": "Affiliates & partnerships", "group": "practice" },
+  { "id": "get-involved", "order": 13, "href": "/get-involved", "label": "Get involved", "group": "practice" }
+]

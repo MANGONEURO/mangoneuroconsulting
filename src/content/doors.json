@@ -1,0 +1,41 @@
+[
+  {
+    "id": "individuals",
+    "order": 1,
+    "href": "/individuals",
+    "index": "01",
+    "title": "Individuals & Families",
+    "summary": "One-to-one adaptive skills. Discovery first. Then coaching, coffee, or the Dial — at your pace, in a quiet room.",
+    "highlights": [
+      "A complimentary 30-minute discovery call.",
+      "Adaptive skills coaching in Marina del Rey.",
+      "The Dial: name the number, then choose equipment."
+    ]
+  },
+  {
+    "id": "community",
+    "order": 2,
+    "href": "/community",
+    "index": "02",
+    "title": "Community",
+    "summary": "Regional Center families, parents, youth, and the people who walk with them. Story first for children. Adaptive skills for the adults beside them.",
+    "highlights": [
+      "Educational consulting when a Regional Center refers.",
+      "Lunch & Learn at a neurodivergent pace.",
+      "Built Different, a picture-book track in development for ages 3–10."
+    ]
+  },
+  {
+    "id": "institutions",
+    "order": 3,
+    "href": "/institutions",
+    "index": "03",
+    "title": "Institutions",
+    "summary": "Faculty hours, company workshops, and school sessions. Audit the room before asking people to grit through it.",
+    "highlights": [
+      "Room before character.",
+      "Equipment before grit.",
+      "Discovery before a date."
+    ]
+  }
+]

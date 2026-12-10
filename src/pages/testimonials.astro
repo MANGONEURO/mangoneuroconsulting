@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import TestimonialList from '../components/TestimonialList.astro';
+import { loadOrdered, loadPage } from '../lib/content';
+
+const { data, Content } = await loadPage('testimonials');
+const notes = await loadOrdered('testimonials');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>{data.title}</h1>
+    <div class="lede prose"><Content /></div>
+  </header>
+  <section class="section wrap" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Format only</h2>
+    <TestimonialList items={notes.map((item) => item.data)} />
+  </section>
+</Base>

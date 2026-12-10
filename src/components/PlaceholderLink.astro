@@ -1,0 +1,12 @@
+---
+import Placeholder from './Placeholder.astro';
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<span>
+  {label}
+  <Placeholder />
+</span>

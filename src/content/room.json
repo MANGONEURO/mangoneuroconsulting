@@ -1,0 +1,32 @@
+[
+  {
+    "id": "light",
+    "order": 1,
+    "axis": "Light",
+    "text": "Daylight, no flicker, and a way to dim or turn away from glare."
+  },
+  {
+    "id": "sound",
+    "order": 2,
+    "axis": "Sound",
+    "text": "The work is audible. HVAC and chatter are not the main event."
+  },
+  {
+    "id": "body",
+    "order": 3,
+    "axis": "Body",
+    "text": "A person can stand, rock, leave, or change posture without a speech."
+  },
+  {
+    "id": "time",
+    "order": 4,
+    "axis": "Time",
+    "text": "A real break exists. The block has an ending a person can trust."
+  },
+  {
+    "id": "social",
+    "order": 5,
+    "axis": "Social load",
+    "text": "Faces and unscripted performance stay in a range a person can hold."
+  }
+]

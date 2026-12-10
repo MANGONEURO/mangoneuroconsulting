@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import External from '../components/External.astro';
+import { loadOrdered, loadPage } from '../lib/content';
+
+const { data, Content } = await loadPage('updates');
+const updates = await loadOrdered('updates');
+---
+
+<Base title={data.title} description={data.description}>
+  <header class="page-head wrap">
+    <p class="kicker">{data.kicker}</p>
+    <h1>Social updates</h1>
+    <div class="lede prose"><Content /></div>
+  </header>
+  <section class="section wrap">
+    <ul class="card-list">
+      {
+        updates.map((item) => (
+          <li class="card">
+            <p class="meta-line">
+              {item.data.network} · {item.data.dateLabel}
+            </p>
+            <h2>
+              {item.data.title}
+              {item.data.placeholder && <Placeholder />}
+            </h2>
+            <p>{item.data.body}</p>
+            {item.data.href ? (
+              <p>
+                <External href={item.data.href}>Open the original</External>
+              </p>
+            ) : (
+              <p>
+                Link <Placeholder />
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
