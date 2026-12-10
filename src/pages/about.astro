@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Placeholder from '../components/Placeholder.astro';
 import { loadPage, loadPractice } from '../lib/content';
 import desk from '../assets/photos/desk-headphones.jpg';
 import brain from '../assets/photos/brain-mapping-center.jpg';
@@ -41,8 +40,7 @@ const practice = await loadPractice();
       eager
       ratio="5 / 4"
       sizes="(min-width: 900px) 42rem, 100vw"
-    >
-      <span slot="caption"><Placeholder label="[DATE]" /><span>. My mom, my biggest role model, visiting my graduate student office. She has since joined my work bringing neuroscience education to Vietnamese-speaking audiences.</span></span>
-    </Photo>
+      caption="My mom, my biggest role model, visiting my graduate student office. She has since joined my work bringing neuroscience education to Vietnamese-speaking audiences."
+    />
   </div>
 </Base>
